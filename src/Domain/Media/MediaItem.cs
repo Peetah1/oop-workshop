@@ -1,6 +1,6 @@
 namespace SonderborgLibrary;
 
-public abstract class MediaItem
+public abstract class MediaItem : IDownloadable
 {
     private readonly int id;
     private readonly string title;
@@ -28,4 +28,6 @@ public abstract class MediaItem
     public double GetAverageRating() => ratings.Count == 0 ? 0 : ratings.Average(r => r.Score);
 
     public abstract string GetDetails();
+
+    public abstract void Download();
 }
