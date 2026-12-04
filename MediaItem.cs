@@ -1,6 +1,5 @@
 namespace SonderborgLibrary;
 
-// Base class from diagram 4.1 – included because Library, Loan and Rating depend on it.
 public abstract class MediaItem
 {
     private readonly int id;

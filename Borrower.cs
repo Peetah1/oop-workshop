@@ -19,7 +19,6 @@ public class Borrower : User
         return loan;
     }
 
-    // FR-09: a rating is only allowed for items the borrower has borrowed.
     public void Rate(MediaItem item, int score)
     {
         if (item == null)

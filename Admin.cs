@@ -1,6 +1,5 @@
 namespace SonderborgLibrary;
 
-// FR-18: an Admin has all Employee rights, so it inherits from Employee.
 public class Admin : Employee
 {
     public Admin(int id, string name, int age, string socialSecurityNumber, Library library)

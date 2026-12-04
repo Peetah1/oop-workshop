@@ -2,7 +2,6 @@ namespace SonderborgLibrary;
 
 public class Employee : User
 {
-    // protected so that Admin (which extends Employee) can use the same library.
     protected readonly Library library;
 
     public Employee(int id, string name, int age, string socialSecurityNumber, Library library)

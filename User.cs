@@ -28,10 +28,8 @@ public abstract class User
     public string Name => name;
     public int Age => age;
 
-    // Each subclass decides its own role (abstract in the diagram).
     public abstract Role Role { get; }
 
-    // NFR-07: the SSN is only kept for identification and is never exposed as a property.
     public bool MatchesSsn(string ssn) => socialSecurityNumber == ssn?.Trim();
 
     public override string ToString() => $"{Name} (id {Id}, age {Age}, {Role})";

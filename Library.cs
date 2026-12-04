@@ -6,8 +6,6 @@ public class Library
     private readonly List<User> users = new();
     private readonly List<Loan> loans = new();
 
-    // ---------- Media ----------
-
     public void AddItem(MediaItem item)
     {
         if (item == null)
@@ -26,7 +24,6 @@ public class Library
 
     public MediaItem? FindItem(int id) => items.FirstOrDefault(i => i.Id == id);
 
-    // Matches the exact type, subclasses and interfaces, e.g. typeof(Movie) or typeof(IPlayable).
     public List<MediaItem> GetItemsByType(Type mediaType)
     {
         if (mediaType == null)
@@ -34,8 +31,6 @@ public class Library
 
         return items.Where(i => mediaType.IsInstanceOfType(i)).ToList();
     }
-
-    // ---------- Users ----------
 
     public void AddUser(User user)
     {
@@ -47,7 +42,6 @@ public class Library
         users.Add(user);
     }
 
-    // Replaces the stored user that has the same id.
     public void UpdateUser(User user)
     {
         if (user == null)
@@ -64,8 +58,6 @@ public class Library
 
     public List<User> GetUsersByRole(Role role) => users.Where(u => u.Role == role).ToList();
 
-    // ---------- Loans ----------
-
     public void RegisterLoan(Loan loan)
     {
         if (loan == null)
@@ -76,7 +68,6 @@ public class Library
         loans.Add(loan);
     }
 
-    // Compared by id, so it still works after a user has been replaced via UpdateUser.
     public bool HasBorrowed(Borrower b, MediaItem item)
     {
         if (b == null)
