@@ -66,6 +66,8 @@ namespace SonderborgLibrary.UI
 
         private void PreviewItem()
         {
+            if (!ShowItems(GetAllItems(), "There are no media items in the library yet.")) return;
+
             int id = InputValidator.ReadInt("Enter Media ID to preview: ", 1, int.MaxValue);
             MediaItem? item = library.FindItem(id);
 
@@ -82,6 +84,8 @@ namespace SonderborgLibrary.UI
 
         private void BorrowItem()
         {
+            if (!ShowItems(GetAllItems(), "There are no media items in the library yet.")) return;
+
             int id = InputValidator.ReadInt("Enter Media ID to borrow: ", 1, int.MaxValue);
             MediaItem? item = library.FindItem(id);
 
@@ -104,6 +108,10 @@ namespace SonderborgLibrary.UI
 
         private void RateItem()
         {
+            // Only list the items this borrower is allowed to rate
+            List<MediaItem> borrowed = GetAllItems().Where(_borrower.HasBorrowed).ToList();
+            if (!ShowItems(borrowed, "You haven't borrowed anything yet. Borrow an item before rating it.")) return;
+
             int id = InputValidator.ReadInt("Enter Media ID to rate: ", 1, int.MaxValue);
             MediaItem? item = library.FindItem(id);
 
@@ -134,6 +142,8 @@ namespace SonderborgLibrary.UI
 
         private void SelectAndPerformMediaAction()
         {
+            if (!ShowItems(GetAllItems(), "There are no media items in the library yet.")) return;
+
             int id = InputValidator.ReadInt("Enter Media ID: ", 1, int.MaxValue);
             MediaItem? item = library.FindItem(id);
 
@@ -186,6 +196,25 @@ namespace SonderborgLibrary.UI
             {
                 actions[choice - 1].Execute.Invoke();
             }
+        }
+
+        private List<MediaItem> GetAllItems() => library.GetItemsByType(typeof(MediaItem));
+
+        // Prints the items with their IDs. Returns false if the list is empty, so the caller can stop.
+        private static bool ShowItems(List<MediaItem> items, string emptyMessage)
+        {
+            if (items.Count == 0)
+            {
+                Console.WriteLine(emptyMessage);
+                return false;
+            }
+
+            Console.WriteLine("\n--- Available Media ---");
+            foreach (var item in items)
+            {
+                Console.WriteLine($"[{item.Id}] {item.Title} ({item.GetType().Name})");
+            }
+            return true;
         }
 
         private Type? PromptMediaType()
